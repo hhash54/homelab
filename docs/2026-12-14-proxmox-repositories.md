@@ -6,6 +6,8 @@ The Proxmox 9 documentation specifies trixie for both the Debian base sources an
 
 I checked the installed OS and Proxmox versions, package audit, held packages and the Proxmox archive keyring. The package audit and hold check returned no entries, and the keyring file was present.
 
-The configuration still needs correction. Before changing it, I will preserve the current source files, configure the matching Debian and Proxmox sources, refresh the package indexes, and inspect a simulated upgrade. I will review the results before installing updates.
+I backed up the existing source files, switched the Debian suites and the Proxmox no-subscription source to trixie, and selected the installed Proxmox archive keyring. The package index refresh completed successfully. The dashboard now recognizes a Proxmox update repository and warns that the no-subscription channel is intended for non-production use.
+
+A simulated full upgrade reported 309 upgrades, 33 new packages and one removal. The removed package is an older ZFS library, with a newer ZFS library scheduled for installation. No ZFS pools were listed at the time of the check. The simulation included new kernels and the Proxmox manager update. No packages were installed and no reboot was performed. The upgrade remains a separate maintenance task.
 
 Reference: [Proxmox VE administration guide, package repositories](https://pve.proxmox.com/pve-docs/pve-admin-guide.html#sysadmin_package_repositories)
