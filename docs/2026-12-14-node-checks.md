@@ -49,3 +49,7 @@ ping -c 4 -W 2 "$peer"
 - Choose a stable address or resolvable name for the control plane. Both machines currently use DHCP.
 - Align the node names with their roles and review the swap configuration on each machine.
 - After installation, check that both nodes report `Ready`, then deploy the first HTTP service and test its health endpoint.
+
+## Hostnames
+
+After assigning names that match the planned roles, I verified each host with `hostnamectl --static`, `hostname -f` and `getent hosts 127.0.1.1`. The control-plane VM reported `k8s-cp-01` and the worker reported `k8s-worker-01`. Local hostname resolution matched on both machines. K3s has not yet been installed.
